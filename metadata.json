@@ -1,0 +1,6 @@
+{
+  "name": "Calculus Monograph",
+  "description": "Interactive Calculus learning application covering Chapters 1 through 4 (Limits, Derivatives, Applications, and Definite Integrals) with KaTeX notation, live visual sandboxes, and practice assessments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-coral: #E05A47;
+  --color-coral-dark: #C94836;
+  --color-cyan-lab: #06B6D4;
+  --color-emerald-lab: #10B981;
+  --color-amber-lab: #F59E0B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[#FAFAF9] text-[#111318] dark:bg-[#0B0D12] dark:text-[#F3F4F6] transition-colors duration-150;
+  }
+
+  .dark body {
+    letter-spacing: 0.004em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-sans);
+    text-wrap: balance;
+  }
+}
+
+/* Pure, razor-sharp architectural grid (zero raster images) */
+.lab-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(229, 231, 235, 0.85) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 231, 235, 0.85) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .lab-grid-surface {
+  background-image:
+    linear-gradient(to right, rgba(30, 36, 48, 0.72) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 36, 48, 0.72) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* KaTeX typography polish */
+.katex-display {
+  margin: 0.45rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.2rem;
+}
+
+.katex {
+  font-size: 1.03em;
+  color: inherit;
+}
+
+/* Tactile minimalist lab sliders */
+input[type="range"].workbench-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #E5E7EB;
+  outline: none;
+}
+
+.dark input[type="range"].workbench-slider {
+  background: #222836;
+}
+
+input[type="range"].workbench-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #E05A47;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+.dark input[type="range"].workbench-slider::-webkit-slider-thumb {
+  background: #F06A57;
+  border-color: #0B0D12;
+}
+
+input[type="range"].workbench-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  background: #C94836;
+}
+
+input[type="range"].workbench-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: #E05A47;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+.dark input[type="range"].workbench-slider::-moz-range-thumb {
+  background: #F06A57;
+  border-color: #0B0D12;
+}
+
+/* Cyan secondary slider variant */
+input[type="range"].workbench-slider-teal::-webkit-slider-thumb {
+  background: #06B6D4;
+}
+
+.dark input[type="range"].workbench-slider-teal::-webkit-slider-thumb {
+  background: #22D3EE;
+}
+
+input[type="range"].workbench-slider-teal::-moz-range-thumb {
+  background: #06B6D4;
+}
+
+.dark input[type="range"].workbench-slider-teal::-moz-range-thumb {
+  background: #22D3EE;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CALCLAB — Laboratorium Simulasi Kalkulus Interaktif</title>
+    <meta
+      name="description"
+      content="Pahami konsep kalkulus Bab 1–4 melalui animasi interaktif 60fps: Limit ε-δ, Garis Singgung Turunan, Metode Newton, dan Jumlah Riemann."
+    />
+    <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E05A47'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia,serif' font-size='40' font-style='italic'%3E%E2%88%AB%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- OpenGraph Social Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="CALCLAB" />
+    <meta property="og:title" content="CALCLAB — Laboratorium Simulasi Kalkulus Interaktif" />
+    <meta
+      property="og:description"
+      content="Eksplorasi Limit, Turunan, Aplikasi Kurva, dan Integral Tentu dengan animasi 60fps, editor rumus kustom, dan contoh soal langkah demi langkah."
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CALCLAB — Laboratorium Simulasi Kalkulus Interaktif" />
+    <meta
+      name="twitter:description"
+      content="Eksplorasi Limit, Turunan, Aplikasi Kurva, dan Integral Tentu dengan animasi 60fps dan editor rumus kustom dalam Bahasa Indonesia."
+    />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CALCLAB",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "inLanguage": "id",
+        "description": "Laboratorium pembelajaran kalkulus interaktif Bab 1 hingga Bab 4 (hal. 55–274) dengan simulasi grafik 60fps, notasi KaTeX, editor fungsi kustom, dan latihan soal.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "IDR"
+        }
+      }
+    </script>
+
+    <!-- Prevent dark-mode flash before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('calclab_theme_v2') || '"light"');
+          if (saved === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Preconnect & optimized fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAFAF9] text-[#111318] dark:bg-[#0B0D12] dark:text-[#F8FAFC] antialiased selection:bg-[#E05A47]/20 selection:text-[#B53D2C] dark:selection:text-[#FCA5A5]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
